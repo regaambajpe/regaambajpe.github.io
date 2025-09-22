@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Planning Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen p-6">
+
+    <!-- Main Container -->
+    <div class="bg-white rounded-3xl shadow-2xl p-8 max-w-4xl w-full">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
+                IA Planning: A Guide to Skills Mastery
+            </h1>
+            <p class="mt-3 text-lg text-gray-600 max-w-2xl mx-auto">
+                From Criteria to Classroom: A Teacher's Strategy for DP Internal Assessment Success
+            </p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+
+            <!-- Research Design Section -->
+            <div class="bg-blue-50 rounded-2xl p-6 flex flex-col items-center text-center shadow-lg transition-transform transform hover:scale-105">
+                <div class="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center text-3xl mb-4">
+                    💡
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Research Design</h2>
+                <ul class="mt-4 text-gray-700 space-y-2 text-left w-full">
+                    <li class="flex items-start">
+                        <span class="mr-2 text-blue-500 font-bold">•</span> Define the research question & context.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-blue-500 font-bold">•</span> Focus on methodology & precision.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-blue-500 font-bold">•</span> Use targeted background theory.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Data Analysis Section -->
+            <div class="bg-purple-50 rounded-2xl p-6 flex flex-col items-center text-center shadow-lg transition-transform transform hover:scale-105">
+                <div class="w-16 h-16 bg-purple-500 text-white rounded-full flex items-center justify-center text-3xl mb-4">
+                    📊
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Data Analysis</h2>
+                <ul class="mt-4 text-gray-700 space-y-2 text-left w-full">
+                    <li class="flex items-start">
+                        <span class="mr-2 text-purple-500 font-bold">•</span> Consider uncertainty & precision.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-purple-500 font-bold">•</span> Master graphical analysis.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-purple-500 font-bold">•</span> No calculation can improve precision.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Conclusion & Evaluation Section -->
+            <div class="bg-green-50 rounded-2xl p-6 flex flex-col items-center text-center shadow-lg transition-transform transform hover:scale-105">
+                <div class="w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl mb-4">
+                    ✅
+                </div>
+                <h2 class="text-xl font-bold text-gray-800">Conclusion & Evaluation</h2>
+                <ul class="mt-4 text-gray-700 space-y-2 text-left w-full">
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold">•</span> Justify conclusion with context.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold">•</span> Provide specific evaluation & insight.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2 text-green-500 font-bold">•</span> Suggest realistic & relevant improvements.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Gemini API Feature Section -->
+        <div class="bg-white rounded-2xl p-6 shadow-2xl transition-transform transform hover:scale-105 border border-gray-200">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">
+                ✨ IA Research Question Generator
+            </h2>
+            <p class="text-gray-600 text-center mb-6 max-w-xl mx-auto">
+                Enter a general topic below and get five unique, well-defined IA research questions.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 items-center">
+                <textarea id="topicInput" rows="2" class="flex-grow p-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-blue-500 resize-none transition-all duration-300" placeholder="e.g., Projectile motion, Energy conservation, Optics"></textarea>
+                <button id="generateBtn" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold rounded-lg shadow-md hover:from-blue-600 hover:to-indigo-700 transition-all duration-300">
+                    Generate Questions
+                </button>
+            </div>
+            <div id="outputContainer" class="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200 hidden">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Generated Questions:</h3>
+                <div id="output" class="prose text-gray-700"></div>
+            </div>
+            <div id="loadingIndicator" class="mt-4 text-center text-gray-500 hidden">
+                Generating...
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const topicInput = document.getElementById('topicInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const outputContainer = document.getElementById('outputContainer');
+            const outputDiv = document.getElementById('output');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            generateBtn.addEventListener('click', async () => {
+                const topic = topicInput.value.trim();
+                if (!topic) {
+                    alert('Please enter a topic.');
+                    return;
+                }
+
+                outputContainer.classList.add('hidden');
+                outputDiv.innerHTML = '';
+                loadingIndicator.classList.remove('hidden');
+                generateBtn.disabled = true;
+
+                const userQuery = `As an expert IB DP Physics teacher, generate 5 distinct and specific research questions suitable for a student's Internal Assessment on the topic of "${topic}". The questions should be well-defined, measurable, and should not require overly complex equipment. Format the output as a bulleted list.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                };
+
+                try {
+                    let response;
+                    let retries = 0;
+                    const maxRetries = 3;
+                    const baseDelay = 1000;
+
+                    while (retries < maxRetries) {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.status === 429) {
+                            retries++;
+                            const delay = baseDelay * Math.pow(2, retries);
+                            await new Promise(res => setTimeout(res, delay));
+                        } else {
+                            break;
+                        }
+                    }
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(`API error: ${response.status} - ${JSON.stringify(errorData)}`);
+                    }
+
+                    const result = await response.json();
+                    const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text || "No questions could be generated. Please try a different topic.";
+
+                    outputDiv.innerHTML = generatedText.replace(/\n/g, '<br>');
+                    outputContainer.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Error generating questions:', error);
+                    outputDiv.innerHTML = `An error occurred: ${error.message}`;
+                    outputContainer.classList.remove('hidden');
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                    generateBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
